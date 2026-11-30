@@ -22,7 +22,7 @@ jobs:
       statuses: write
       pull-requests: write
       issues: write
-    uses: anthelia-tech/declarations-auto-merge/.github/workflows/auto-merge.yml@9510da0661562b8441d630acd828b8c4b908f624
+    uses: anthelia-tech/declarations-auto-merge/.github/workflows/auto-merge.yml@76214268fc64081fe582c4e2a341ff5032050244
     with:
       app-client-id: ${{ vars.AUTO_MERGE_APP_CLIENT_ID }}
       retry: ${{ inputs.retry == true }}
