@@ -4,11 +4,6 @@ on:
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
-    inputs:
-      retry:
-        description: Validate again the pull requests whose validation already failed
-        type: boolean
-        default: false
 
 concurrency:
   group: auto-merge
@@ -18,13 +13,12 @@ jobs:
   auto-merge:
     permissions:
       contents: read
-      actions: read
+      checks: read
       statuses: write
       pull-requests: write
       issues: write
-    uses: anthelia-tech/declarations-auto-merge/.github/workflows/auto-merge.yml@13e0d21f436f0007bb8aa841c4a1decf744eb3ae
+    uses: anthelia-tech/declarations-auto-merge/.github/workflows/auto-merge.yml@252a26fc9d40ebabe61880b94dc425ae588cebb9
     with:
       app-client-id: ${{ vars.AUTO_MERGE_APP_CLIENT_ID }}
-      retry: ${{ inputs.retry == true }}
     secrets:
       AUTO_MERGE_APP_PRIVATE_KEY: ${{ secrets.AUTO_MERGE_APP_PRIVATE_KEY }}
