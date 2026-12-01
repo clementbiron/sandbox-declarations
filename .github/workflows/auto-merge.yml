@@ -1,4 +1,5 @@
 name: Auto-merge
+run-name: Automatic merge of the open pull requests
 
 on:
   schedule:
@@ -17,7 +18,7 @@ jobs:
       statuses: write
       pull-requests: write
       issues: write
-    uses: anthelia-tech/declarations-auto-merge/.github/workflows/auto-merge.yml@252a26fc9d40ebabe61880b94dc425ae588cebb9
+    uses: anthelia-tech/declarations-auto-merge/.github/workflows/auto-merge.yml@d883c177f26cffa04acf3294847a8e5198dab490
     with:
       app-client-id: ${{ vars.AUTO_MERGE_APP_CLIENT_ID }}
     secrets:
